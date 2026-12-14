@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>高年級 AI 探險學院｜Gemini × NotebookLM 12 堂課入口</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="shared/theme.css" />
+  <style>
+    .unit-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 18px;
+      justify-content: center;
+    }
+    .unit-tab {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 2px solid #cbd5e1;
+      background: #fff;
+      color: var(--ink-deep);
+      font-weight: 800;
+      font-size: 0.92rem;
+      transition: all 0.15s;
+    }
+    .unit-tab:hover { border-color: var(--gemini); background: var(--gemini-soft); }
+    .unit-tab.active {
+      background: #132844;
+      border-color: #132844;
+      color: #fff;
+      box-shadow: 0 3px 0 #334155;
+    }
+    .lesson-card {
+      background: #fff;
+      border: 3px solid #d5dce6;
+      border-left-width: 8px;
+      box-shadow: 0 5px 0 #dce2ea;
+      border-radius: 22px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.14s, border-color 0.2s, box-shadow 0.2s;
+    }
+    .lesson-card[data-theme="gemini"] { border-left-color: var(--gemini); }
+    .lesson-card[data-theme="nblm"] { border-left-color: var(--nblm); }
+    .lesson-card[data-theme="project"] { border-left-color: var(--project); }
+    .lesson-card:hover { transform: translateY(-3px); }
+    .lesson-card[data-theme="gemini"]:hover { border-color: var(--gemini); box-shadow: 0 7px 0 var(--gemini-border); }
+    .lesson-card[data-theme="nblm"]:hover { border-color: var(--nblm); box-shadow: 0 7px 0 var(--nblm-border); }
+    .lesson-card[data-theme="project"]:hover { border-color: var(--project); box-shadow: 0 7px 0 var(--project-border); }
+
+    .lesson-top { display: flex; align-items: flex-start; gap: 13px; }
+    .lesson-ico {
+      width: 54px;
+      height: 54px;
+      border-radius: 15px;
+      background: var(--surface-soft);
+      border: 2px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.85rem;
+      flex-shrink: 0;
+    }
+    .lesson-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 4px; }
+    .lesson-num {
+      font-weight: 900;
+      font-size: 0.8rem;
+      color: #fff;
+      background: var(--gemini);
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+    .lesson-card[data-theme="nblm"] .lesson-num { background: var(--nblm); }
+    .lesson-card[data-theme="project"] .lesson-num { background: var(--project); }
+    .lesson-submit {
+      font-weight: 800;
+      font-size: 0.78rem;
+      color: #166534;
+      background: #dcfce7;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+    .lesson-time {
+      font-weight: 800;
+      font-size: 0.78rem;
+      color: #92400e;
+      background: #fef3c7;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .lesson-title { margin: 2px 0 4px; font-size: 1.18rem; font-weight: 900; color: var(--ink-deep); line-height: 1.32; }
+    .lesson-sub { margin: 0; font-size: 0.9rem; color: var(--ink-muted); line-height: 1.55; }
+    .lesson-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1.5px dashed #e2e8f0;
+    }
+    .lesson-stat { font-size: 0.86rem; font-weight: 800; color: var(--ink-muted); }
+    .lesson-stat.has { color: var(--core-dark); }
+  </style>
+</head>
+<body data-theme="gemini">
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="id-row" style="margin-bottom: 0;">
+        <div id="idBox" class="id-box">
+          <span class="id-label-main">我是誰</span>
+          <label class="id-field">年級
+            <input id="idGrade" class="idnum" type="text" inputmode="numeric" maxlength="2" placeholder="5" aria-label="年級" />
+          </label>
+          <label class="id-field">班級
+            <input id="idClass" class="idnum" type="text" inputmode="numeric" maxlength="2" placeholder="1" aria-label="班級" />
+          </label>
+          <label class="id-field">座號
+            <input id="idStudent" class="idnum" type="text" inputmode="numeric" maxlength="2" placeholder="1" aria-label="座號" />
+          </label>
+          <label class="id-field" title="自設 4 位數字，保護進度不被別人拿走">4 碼暗號
+            <input id="idPin" class="idnum pin" type="text" inputmode="numeric" maxlength="4" placeholder="1234" aria-label="4 碼暗號" />
+          </label>
+          <span id="idNeed" class="id-status-need">← 先填身分與暗號（12 堂課自動同步，不填姓名！）</span>
+          <span id="idOk" class="id-status-ok hidden">✓ 12 堂課已同步記住</span>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button type="button" id="syncAllBtn" class="btn btn-indigo btn-sm">☁️ 同步我的雲端進度</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="hero-badge">國小五、六年級資訊課 · 12 堂課每堂 40 分鐘 · 教育免費版帳號專用</div>
+    <h1 class="cute">🤖 高年級 <span>AI 探險學院</span></h1>
+    <p class="hero-sub">從 <strong>Gemini</strong> 提問家教到 <strong>NotebookLM</strong> 知識整理神器！每堂課都有 <strong>🟢 一般任務（複製填空就過關）</strong>、<strong>🌟 進階挑戰</strong> 與 <strong>📥 Classroom 一鍵繳交站</strong>。</p>
+    <div id="syncBadge" class="sync-pill local">● 本機暫存 ＋ Google Classroom 一鍵繳交模式</div>
+  </header>
+
+  <main>
+    <div class="card card-goal">
+      <div class="grid-2">
+        <div>
+          <div class="sec-tag accent" style="margin-bottom:6px;">🧭 三步驟輕鬆上課不卡關</div>
+          <p style="margin:0; font-size:0.94rem; color:var(--ink-muted);">
+            1. 先在最上面填好<strong>年級、班級、座號</strong>與 <strong>4 碼暗號</strong>（保護個資不寫真實姓名）。<br>
+            2. 點進今天上課的課程卡片：先拿到 <strong>3 顆 🟢 一般星</strong> 就過關，還有時間再挑戰 <strong>🌟 進階金星</strong>！<br>
+            3. 每堂最後一步按「📋 一鍵複製」或「🖼️ 下載成果小卡 PNG」，直接交進 Google Classroom！
+          </p>
+          <p id="syncMsg" style="margin:8px 0 0; font-size:0.88rem; font-weight:800;"></p>
+        </div>
+
+        <div style="background:#ffffff; border:2px solid var(--accent-border); border-radius:16px; padding:14px 16px; display:flex; flex-direction:column; justify-content:space-between; gap:10px;">
+          <div>
+            <div style="font-weight:900; color:var(--ink-deep); margin-bottom:4px;">🚀 課堂工具快速傳送門（請用教育帳號登入）</div>
+            <p style="margin:0; font-size:0.88rem; color:var(--ink-muted);">Windows 截圖快捷鍵：<kbd>Win</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd> → 到 Classroom 空白文件按 <kbd>Ctrl</kbd> + <kbd>V</kbd> 貼上！</p>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <a id="lnkGemini" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-sm">✨ Gemini ↗</a>
+            <a id="lnkNblm" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-core btn-sm">📚 NotebookLM ↗</a>
+            <a id="lnkCls" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-coral btn-sm">🏫 Classroom ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="unitTabs" class="unit-tabs" role="tablist" aria-label="單元篩選"></div>
+    <div id="lessonGrid" class="grid-2"></div>
+  </main>
+
+  <footer>
+    高年級 AI 探險學院（Gemini × NotebookLM 12 堂課） · 僅記錄班級座號代號（不蒐集學生真實姓名） · 教師課堂投影可於任一課網址後加 <code>#admin</code>
+  </footer>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script src="shared/config.js"></script>
+  <script src="shared/engine.js"></script>
+  <script src="shared/watermark.js" data-offset-x="max(12px, env(safe-area-inset-right, 0px))" data-offset-y="calc(12px + env(safe-area-inset-bottom, 0px))" defer></script>
+  <script>
+    (function () {
+      const cfg = window.AI_LAB_CONFIG;
+      const eng = window.AILabEngine;
+      let profile = eng.loadProfile();
+      let activeUnit = 'ALL';
+      let toastTimer = null;
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
+      }
+
+      function renderProfileUI() {
+        document.getElementById('idGrade').value = profile.grade || '';
+        document.getElementById('idClass').value = profile.cls || '';
+        document.getElementById('idStudent').value = profile.seat || '';
+        document.getElementById('idPin').value = profile.pin || '';
+        const ok = Boolean(profile.grade && profile.cls && profile.seat && (profile.pin || '').length === 4);
+        document.getElementById('idBox').classList.toggle('idwarn', !ok);
+        document.getElementById('idNeed').classList.toggle('hidden', ok);
+        document.getElementById('idOk').classList.toggle('hidden', !ok);
+      }
+
+      function renderTabs() {
+        const wrap = document.getElementById('unitTabs');
+        wrap.textContent = '';
+        const list = [{ id: 'ALL', label: '📚 全部 12 堂課' }].concat(
+          cfg.UNITS.map(u => ({ id: u.id, label: `${u.range} · ${u.tool}` }))
+        );
+        list.forEach(item => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'unit-tab' + (activeUnit === item.id ? ' active' : '');
+          btn.textContent = item.label;
+          btn.addEventListener('click', () => {
+            activeUnit = item.id;
+            renderTabs();
+            renderLessons();
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      function renderLessons() {
+        const grid = document.getElementById('lessonGrid');
+        grid.textContent = '';
+
+        const filtered = activeUnit === 'ALL'
+          ? cfg.LESSONS
+          : cfg.LESSONS.filter(l => l.unit === activeUnit);
+
+        filtered.forEach(l => {
+          const saved = eng.loadLessonRaw(l.id);
+          const hasData = Boolean(saved && saved.data && Object.values(saved.data).some(v =>
+            Array.isArray(v) ? v.length > 0 : (typeof v === 'boolean' ? v : String(v || '').trim().length > 0)
+          ));
+
+          const a = document.createElement('a');
+          a.className = 'lesson-card';
+          a.setAttribute('data-theme', l.theme);
+          a.href = l.file + (window.location.hash === '#admin' ? '#admin' : '');
+
+          const top = document.createElement('div');
+          top.className = 'lesson-top';
+
+          const ico = document.createElement('div');
+          ico.className = 'lesson-ico';
+          ico.textContent = l.icon;
+
+          const body = document.createElement('div');
+          const meta = document.createElement('div');
+          meta.className = 'lesson-meta';
+
+          const num = document.createElement('span');
+          num.className = 'lesson-num';
+          num.textContent = l.num;
+          const tm = document.createElement('span');
+          tm.className = 'lesson-time';
+          tm.textContent = `⏱ ${l.time}`;
+          const subT = document.createElement('span');
+          subT.className = 'lesson-submit';
+          subT.textContent = `📥 ${l.submitType}`;
+          meta.append(num, tm, subT);
+
+          const h2 = document.createElement('h2');
+          h2.className = 'lesson-title';
+          h2.textContent = l.title;
+
+          const p = document.createElement('p');
+          p.className = 'lesson-sub';
+          p.textContent = l.sub;
+
+          body.append(meta, h2, p);
+          top.append(ico, body);
+
+          const foot = document.createElement('div');
+          foot.className = 'lesson-foot';
+          const stat = document.createElement('span');
+          stat.className = 'lesson-stat' + (hasData ? ' has' : '');
+          stat.textContent = hasData
+            ? `✓ 已有紀錄（停在步驟 ${saved.step || 1}）`
+            : `🟢 一般 ${l.coreStars} 星 ＋ 🌟 進階 ${l.bonusStars} 星`;
+
+          const go = document.createElement('span');
+          go.className = 'btn btn-sm ' + (l.theme === 'nblm' ? 'btn-core' : (l.theme === 'project' ? 'btn-coral' : 'btn-accent'));
+          go.textContent = hasData ? '繼續寫 →' : '進入本課 →';
+
+          foot.append(stat, go);
+          a.append(top, foot);
+          grid.appendChild(a);
+        });
+      }
+
+      ['idGrade', 'idClass', 'idStudent', 'idPin'].forEach(id => {
+        const el = document.getElementById(id);
+        el.addEventListener('input', () => {
+          el.value = eng.cleanDigits(el.value, id === 'idPin' ? 4 : 2);
+        });
+        el.addEventListener('change', () => {
+          profile = {
+            grade: eng.cleanDigits(document.getElementById('idGrade').value, 2),
+            cls: eng.cleanDigits(document.getElementById('idClass').value, 2),
+            seat: eng.cleanDigits(document.getElementById('idStudent').value, 2),
+            pin: eng.cleanDigits(document.getElementById('idPin').value, 4),
+            ownerKey: profile.ownerKey,
+            passcode: profile.passcode
+          };
+          const k = eng.idKeyOf(profile);
+          if (k && !profile.ownerKey) profile.ownerKey = k;
+          eng.saveProfile(profile);
+          renderProfileUI();
+        });
+      });
+
+      document.getElementById('syncAllBtn').addEventListener('click', async () => {
+        const msgEl = document.getElementById('syncMsg');
+        if (!profile.grade || !profile.cls || !profile.seat || (profile.pin || '').length !== 4) {
+          msgEl.style.color = 'var(--rose)';
+          msgEl.textContent = '請先在最上面填完「年級、班級、座號、4 碼暗號」再按同步喔！';
+          return;
+        }
+        if (!cfg.GAS_URL) {
+          msgEl.style.color = '#92400e';
+          msgEl.textContent = '目前為本機 ＋ Classroom 模式（尚未填 GAS_URL），可以直接點進各課做任務並一鍵交到 Classroom！';
+          return;
+        }
+        try {
+          msgEl.style.color = 'var(--accent-dark)';
+          msgEl.textContent = '正在從 Google 試算表同步 12 堂課進度…';
+          const qs = new URLSearchParams({
+            action: 'loadAll',
+            passcode: profile.passcode || cfg.CLASS_PASSCODE || '',
+            studentKey: eng.idKeyOf(profile),
+            pin: profile.pin
+          });
+          const res = await fetch(`${cfg.GAS_URL}?${qs.toString()}`);
+          const json = await res.json();
+          if (!json.ok) {
+            if (json.error && json.error.includes('通關密語')) {
+              const entered = window.prompt('請輸入老師黑板上的「班級通關密語」：', profile.passcode || '');
+              if (entered !== null && entered.trim()) {
+                profile.passcode = entered.trim();
+                eng.saveProfile(profile);
+                document.getElementById('syncAllBtn').click();
+                return;
+              }
+            }
+            msgEl.style.color = 'var(--rose)';
+            msgEl.textContent = json.error || '找不到這組座號與暗號的紀錄。';
+            return;
+          }
+          let n = 0;
+          Object.entries(json.lessons || {}).forEach(([lid, rawStr]) => {
+            try {
+              const parsed = JSON.parse(rawStr);
+              if (parsed && parsed.data) {
+                localStorage.setItem(`ailab_lesson_${lid}_v1`, JSON.stringify(parsed));
+                n++;
+              }
+            } catch (e) {}
+          });
+          profile.ownerKey = eng.idKeyOf(profile);
+          eng.saveProfile(profile);
+          renderLessons();
+          msgEl.style.color = 'var(--core-dark)';
+          msgEl.textContent = n > 0 ? `✓ 已同步回 ${n} 堂課的雲端進度！` : '目前雲端尚無紀錄，點進「第 01 課」開始探險吧！';
+          showToast('同步完成！');
+        } catch (err) {
+          msgEl.style.color = 'var(--rose)';
+          msgEl.textContent = '連線失敗，請稍後再試！';
+        }
+      });
+
+      document.getElementById('lnkGemini').setAttribute('href', cfg.LINKS.gemini);
+      document.getElementById('lnkNblm').setAttribute('href', cfg.LINKS.notebooklm);
+      document.getElementById('lnkCls').setAttribute('href', cfg.LINKS.classroom);
+
+      const badge = document.getElementById('syncBadge');
+      if (cfg.GAS_URL) {
+        badge.className = 'sync-pill';
+        badge.textContent = '● 已連線 Google 試算表（12 堂課跨電腦同步 ＋ Classroom 繳交）';
+      } else {
+        badge.className = 'sync-pill local';
+        badge.textContent = '● 本機暫存 ＋ Google Classroom 一鍵繳交模式（選配設定 shared/config.js 可接試算表）';
+      }
+
+      renderProfileUI();
+      renderTabs();
+      renderLessons();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+# 排除全部檔案，僅允許 GAS 後端主程式與 Manifest（防止前端檔誤推崩潰）
+**/**
+!Code.gs
+!appsscript.json
