@@ -6,7 +6,7 @@
 window.AI_LAB_CONFIG = {
   // 1. 選配：Google Apps Script Web App 部署後網址（留空時自動採「本機暫存 + Classroom 繳交 + JSON 備份」模式）
   //    例如：'https://script.google.com/macros/s/AKfycbxxxx.../exec'
-  GAS_URL: 'https://script.google.com/macros/s/AKfycbwsqhR27RVZvqy54FiXBPhPdEUPsBY6KJABfYDLw9xzf6PSId5O1YwjSFAdHNAfG6Nv6g/exec',
+  GAS_URL: 'https://script.google.com/macros/s/AKfycbwNDVVPGsQtrNWQtKzoVW9f_6Jt3V0yyVospQPh29F1H_l4fwv7m-cycaxYFhIBbXnWRA/exec',
 
   // 2. 選配：班級通關密語（若 GAS 後端有設定 CLASS_PASSCODE，此處需一致；留空代表不啟用）
   CLASS_PASSCODE: '',
